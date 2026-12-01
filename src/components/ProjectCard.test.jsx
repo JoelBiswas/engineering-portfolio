@@ -82,12 +82,15 @@ test('the Mouse Trap slideshow keeps all six images before the demo video',()=>{
   'End view of the mouse trap enclosure and servo linkage',
   'Overhead view of the mouse trap with the roof partly open',
   'Mouse trap interior with the roof removed, showing the ultrasonic sensor',
-  'CAD view of the 3D-printable mouse trap base',
+  'CAD render of the electronic mouse trap',
   'KiCad wiring schematic for the ESP32, ultrasonic sensor, servo, and battery supply',
  ];
  const next=within(gallery).getByRole('button',{name:'Next slide'});
  for(const photo of photos){
   expect(within(gallery).getByRole('img',{name:photo})).toBeInTheDocument();
+  if(photo==='CAD render of the electronic mouse trap'){
+   expect(within(gallery).getByRole('img',{name:photo}).getAttribute('src')).toMatch(/\/mouse-trap-cad\.png$/);
+  }
   fireEvent.click(next);
  }
 

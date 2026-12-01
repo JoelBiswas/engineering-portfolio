@@ -126,9 +126,9 @@
       "source": "https://github.com/JoelBiswas/MouseTrap/blob/main/Media/IMG_2839.jpeg"
     },
     {
-      "file": "mouse-trap-base.svg",
-      "alt": "CAD view of the 3D-printable mouse trap base",
-      "source": "https://github.com/JoelBiswas/MouseTrap/blob/main/STLs/Base.stl"
+      "file": "mouse-trap-cad.png",
+      "alt": "CAD render of the electronic mouse trap",
+      "source": "https://github.com/JoelBiswas/MouseTrap/blob/main/Media/CAD.png"
     },
     {
       "file": "mouse-trap-schematic.png",
