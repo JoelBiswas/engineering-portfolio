@@ -99,6 +99,11 @@
   ],
   "controller": [
     {
+      "file": "controller-cad.png",
+      "alt": "CAD render of the custom Star Wars RF controller",
+      "source": "https://raw.githubusercontent.com/JoelBiswas/CustomRFController/main/CAD/Images/FrontRightView.png"
+    },
+    {
       "file": "r2d2-gallery-4.png",
       "alt": "Controller CAD \u2014 internal layout",
       "source": "https://raw.githubusercontent.com/JoelBiswas/CustomRFController/HEAD/CAD/Images/OpenView.png"
@@ -111,17 +116,17 @@
   ],
   "mouse-trap": [
     {
-      "file": "mouse-trap-photo-2.jpg",
+      "file": "mouse-trap-2837.jpg",
       "alt": "End view of the mouse trap enclosure and servo linkage",
       "source": "https://github.com/JoelBiswas/MouseTrap/blob/main/Media/IMG_2837.jpeg"
     },
     {
-      "file": "mouse-trap-photo-3.jpg",
+      "file": "mouse-trap-2838.jpg",
       "alt": "Overhead view of the mouse trap with the roof partly open",
       "source": "https://github.com/JoelBiswas/MouseTrap/blob/main/Media/IMG_2838.jpeg"
     },
     {
-      "file": "mouse-trap-photo-4.jpg",
+      "file": "mouse-trap-2839.jpg",
       "alt": "Mouse trap interior with the roof removed, showing the ultrasonic sensor",
       "source": "https://github.com/JoelBiswas/MouseTrap/blob/main/Media/IMG_2839.jpeg"
     },
@@ -139,7 +144,7 @@
       "file": "mouse-trap-demo.mov",
       "alt": "Mouse Trap demonstration video",
       "type": "video",
-      "poster": "mouse-trap-assembled.jpg"
+      "poster": "mouse-trap-2836.jpg"
     }
   ]
 }

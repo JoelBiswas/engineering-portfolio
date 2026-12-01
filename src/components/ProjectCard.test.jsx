@@ -78,7 +78,7 @@ test('the Mouse Trap slideshow keeps all six images before the demo video',()=>{
  fireEvent.click(screen.getByRole('button',{name:'Read about Electronic Mouse Trap'}));
  const gallery=within(screen.getByRole('dialog')).getByRole('region',{name:'Electronic Mouse Trap media gallery'});
  const photos=[
-  'Assembled electronic mouse trap',
+  'Assembled mouse trap with the servo, ESP32, and breadboard wiring',
   'End view of the mouse trap enclosure and servo linkage',
   'Overhead view of the mouse trap with the roof partly open',
   'Mouse trap interior with the roof removed, showing the ultrasonic sensor',
@@ -103,4 +103,22 @@ test('the Mouse Trap slideshow keeps all six images before the demo video',()=>{
 
  fireEvent.click(next);
  expect(within(gallery).getByText('— 1/7')).toBeInTheDocument();
+});
+
+test('Mouse Trap preserves README headings and displays upstream changes',async()=>{
+ const originalFetch=global.fetch;
+ global.fetch=jest.fn().mockImplementation(async(url)=>{
+  expect(url).toBe('https://raw.githubusercontent.com/JoelBiswas/MouseTrap/HEAD/README.md');
+  return {ok:true,text:async()=> '### Electronic Mouse Trap\n## About this Project\nOriginal project description.\n## Repository Structure\nFiles listed in the README.'};
+ });
+ try {
+  render(<Projects/>);
+  fireEvent.click(screen.getByRole('button',{name:'Read about Electronic Mouse Trap'}));
+  const dialog=screen.getByRole('dialog');
+  expect(within(dialog).getByRole('tab',{name:'Bill of Materials'})).toBeInTheDocument();
+  fireEvent.click(await within(dialog).findByRole('tab',{name:'Repository Structure'}));
+  expect(within(dialog).getByRole('tabpanel')).toHaveTextContent('Files listed in the README.');
+ } finally {
+  global.fetch=originalFetch;
+ }
 });
