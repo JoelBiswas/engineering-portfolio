@@ -111,22 +111,35 @@
   ],
   "mouse-trap": [
     {
+      "file": "mouse-trap-photo-2.jpg",
+      "alt": "End view of the mouse trap enclosure and servo linkage",
+      "source": "https://github.com/JoelBiswas/MouseTrap/blob/main/Media/IMG_2837.jpeg"
+    },
+    {
+      "file": "mouse-trap-photo-3.jpg",
+      "alt": "Overhead view of the mouse trap with the roof partly open",
+      "source": "https://github.com/JoelBiswas/MouseTrap/blob/main/Media/IMG_2838.jpeg"
+    },
+    {
+      "file": "mouse-trap-photo-4.jpg",
+      "alt": "Mouse trap interior with the roof removed, showing the ultrasonic sensor",
+      "source": "https://github.com/JoelBiswas/MouseTrap/blob/main/Media/IMG_2839.jpeg"
+    },
+    {
+      "file": "mouse-trap-base.svg",
+      "alt": "CAD view of the 3D-printable mouse trap base",
+      "source": "https://github.com/JoelBiswas/MouseTrap/blob/main/STLs/Base.stl"
+    },
+    {
+      "file": "mouse-trap-schematic.png",
+      "alt": "KiCad wiring schematic for the ESP32, ultrasonic sensor, servo, and battery supply",
+      "source": "https://github.com/JoelBiswas/MouseTrap/blob/main/Electronics/Schematic.pdf"
+    },
+    {
       "file": "mouse-trap-demo.mov",
       "alt": "Mouse Trap demonstration video",
       "type": "video",
       "poster": "mouse-trap-assembled.jpg"
-    },
-    {
-      "file": "mouse-trap-photo-2.jpg",
-      "alt": "Electronic mouse trap, second view"
-    },
-    {
-      "file": "mouse-trap-photo-3.jpg",
-      "alt": "Electronic mouse trap, third view"
-    },
-    {
-      "file": "mouse-trap-photo-4.jpg",
-      "alt": "Electronic mouse trap, fourth view"
     }
   ]
 }
