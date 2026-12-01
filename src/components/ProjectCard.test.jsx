@@ -72,3 +72,21 @@ test('heading arrows scroll the row and clipped headings automatically come into
  fireEvent.mouseMove(row,{clientX:390});
  expect(scrollBy).toHaveBeenLastCalledWith({left:140,behavior:'smooth'});
 });
+
+test('the Mouse Trap slideshow includes a controllable video between photo slides',()=>{
+ render(<Projects/>);
+ fireEvent.click(screen.getByRole('button',{name:'Read about Electronic Mouse Trap'}));
+ const gallery=within(screen.getByRole('dialog')).getByRole('region',{name:'Electronic Mouse Trap media gallery'});
+ expect(within(gallery).getByRole('img',{name:'Assembled electronic mouse trap'})).toBeInTheDocument();
+
+ fireEvent.click(within(gallery).getByRole('button',{name:'Next slide'}));
+ const video=within(gallery).getByLabelText('Mouse Trap demonstration video');
+ expect(video).toHaveAttribute('controls');
+ expect(video).toHaveAttribute('playsinline');
+ expect(video.getAttribute('src')).toMatch(/\/mouse-trap-demo\.mov$/);
+ fireEvent.keyDown(video,{key:'ArrowRight'});
+ expect(within(gallery).getByText('— 2/5')).toBeInTheDocument();
+
+ fireEvent.click(within(gallery).getByRole('button',{name:'Next slide'}));
+ expect(within(gallery).getByRole('img',{name:'Electronic mouse trap, second view'})).toBeInTheDocument();
+});

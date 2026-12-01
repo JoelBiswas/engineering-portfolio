@@ -108,5 +108,25 @@
       "alt": "Controller CAD \u2014 top view",
       "source": "https://raw.githubusercontent.com/JoelBiswas/CustomRFController/HEAD/CAD/Images/TopView.png"
     }
+  ],
+  "mouse-trap": [
+    {
+      "file": "mouse-trap-demo.mov",
+      "alt": "Mouse Trap demonstration video",
+      "type": "video",
+      "poster": "mouse-trap-assembled.jpg"
+    },
+    {
+      "file": "mouse-trap-photo-2.jpg",
+      "alt": "Electronic mouse trap, second view"
+    },
+    {
+      "file": "mouse-trap-photo-3.jpg",
+      "alt": "Electronic mouse trap, third view"
+    },
+    {
+      "file": "mouse-trap-photo-4.jpg",
+      "alt": "Electronic mouse trap, fourth view"
+    }
   ]
 }

@@ -1,4 +1,4 @@
-import React, {useRef, useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import {AnimatePresence, motion, useReducedMotion} from 'framer-motion';
 import galleries from './projectGalleries.json';
 import ProjectSectionTabs from './ProjectSectionTabs';
@@ -8,6 +8,7 @@ import ProjectTag from './ProjectTag';
 import ProjectTechnology from './ProjectTechnology';
 export default function ProjectCard({id,name,tags,technologies,description,links,images}){
  const dialog=useRef(null);
+ const video=useRef(null);
  const [active,setActive]=useState(0);
  const [direction,setDirection]=useState(1);
  const reducedMotion=useReducedMotion();
@@ -17,11 +18,27 @@ export default function ProjectCard({id,name,tags,technologies,description,links
  const selectedSection=Math.min(section,Math.max(0,sections.length-1));
  const media=images || [{file:id+'.svg',alt:name+' — placeholder image'}];
  const gallery=[...media,...(galleries[id] || [])];
- const imageUrl=item=>process.env.PUBLIC_URL+'/images/engineering/'+item.file;
+ const slide=gallery[active];
+ const galleryHasVideo=gallery.some(item=>item.type==='video');
+ const mediaUrl=file=>process.env.PUBLIC_URL+'/images/engineering/'+file;
+ const pauseVideo=player=>{if(player && !player.paused)player.pause();};
+ useEffect(()=>{
+  const player=video.current;
+  return ()=>pauseVideo(player);
+ },[active]);
+ const slideMotion={
+  custom:direction,
+  className:'gallery-main-image',
+  variants:{enter:step=>({x:reducedMotion?0:(step>0?'100%':'-100%')}),center:{x:0},exit:step=>({x:reducedMotion?0:(step>0?'-100%':'100%')})},
+  initial:'enter',
+  animate:'center',
+  exit:'exit',
+  transition:{duration:reducedMotion?0:0.3,ease:[0.25,0.1,0.25,1]},
+ };
  const openProject=()=>{setActive(0);setSection(0);dialog.current.showModal();};
  const advance=step=>{setDirection(step);setActive(index=>(index+step+gallery.length)%gallery.length);};
  const selectImage=index=>{setDirection(index>=active?1:-1);setActive(index);};
- const renderImages=()=> <div className={'project-media'+(media.length>1?' project-media-pair':'')}>{media.map(item=><img key={item.file} src={process.env.PUBLIC_URL+'/images/engineering/'+item.file} alt={item.alt} loading="lazy"/>)}</div>;
+ const renderImages=()=> <div className={'project-media'+(media.length>1?' project-media-pair':'')}>{media.map(item=><img key={item.file} src={mediaUrl(item.file)} alt={item.alt} loading="lazy"/>)}</div>;
  return <article className="project-card">
   <button type="button" className="project-image-button" onClick={openProject} aria-label={'Read about '+name}>
    {renderImages()}
@@ -33,22 +50,31 @@ export default function ProjectCard({id,name,tags,technologies,description,links
    <p className="project-description">{description}</p>
    <div className="flex gap-2 flex-wrap">{technologies.map(name=><ProjectTechnology key={name} name={name} image={process.env.PUBLIC_URL+'/images/engineering/'+name.toLowerCase().replaceAll(' ','-').replaceAll('+','p')+'.svg'}/>)}</div>
   </div>
-  <dialog ref={dialog} className="project-dialog" aria-labelledby={id+'-title'} onClick={e=>{if(e.target===dialog.current)dialog.current.close();}}>
+  <dialog ref={dialog} className="project-dialog" onClose={()=>pauseVideo(video.current)} aria-labelledby={id+'-title'} onClick={e=>{if(e.target===dialog.current)dialog.current.close();}}>
    <div className="dialog-content"><form method="dialog"><button className="dialog-close" aria-label="Close project details">Close ×</button></form>
     <header className="project-detail-header"><h2 id={id+'-title'}>{project.title}</h2><p className="project-subtitle">{project.subtitle}</p></header>
-    <section className="project-gallery" aria-label={project.title+' photo gallery'} tabIndex={0} onKeyDown={event=>{if(event.key==='ArrowRight'){event.preventDefault();advance(1);}if(event.key==='ArrowLeft'){event.preventDefault();advance(-1);}}}>
+    <section className="project-gallery" aria-label={project.title+(galleryHasVideo?' media gallery':' photo gallery')} tabIndex={0} onKeyDown={event=>{if(event.target.tagName==='VIDEO')return;if(event.key==='ArrowRight'){event.preventDefault();advance(1);}if(event.key==='ArrowLeft'){event.preventDefault();advance(-1);}}}>
      <figure>
       <div className="gallery-stage">
        <div className="gallery-slide-viewport"><AnimatePresence initial={false} custom={direction}>
-        <motion.img key={active} custom={direction} className="gallery-main-image" src={imageUrl(gallery[active])} alt={gallery[active].alt}
-         variants={{enter:step=>({x:reducedMotion?0:(step>0?'100%':'-100%')}),center:{x:0},exit:step=>({x:reducedMotion?0:(step>0?'-100%':'100%')})}}
-         initial="enter" animate="center" exit="exit" transition={{duration:reducedMotion?0:0.3,ease:[0.25,0.1,0.25,1]}}/>
+        {slide.type==='video' ? (
+         <motion.video key={active} ref={video} {...slideMotion} src={mediaUrl(slide.file)}
+          poster={slide.poster ? mediaUrl(slide.poster) : undefined} aria-label={slide.alt}
+          controls playsInline preload="none">
+          <a href={mediaUrl(slide.file)}>Open the demonstration video</a>
+         </motion.video>
+        ) : (
+         <motion.img key={active} {...slideMotion} src={mediaUrl(slide.file)} alt={slide.alt}/>
+        )}
        </AnimatePresence></div>
-       <button type="button" className="gallery-arrow gallery-prev" onClick={()=>advance(-1)} aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
-       <button type="button" className="gallery-arrow gallery-next" onClick={()=>advance(1)} aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+       <button type="button" className="gallery-arrow gallery-prev" onClick={()=>advance(-1)} aria-label={galleryHasVideo?'Previous slide':'Previous photo'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+       <button type="button" className="gallery-arrow gallery-next" onClick={()=>advance(1)} aria-label={galleryHasVideo?'Next slide':'Next photo'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
       </div>
       <div className="gallery-dots">{gallery.map((item,index)=><button type="button" key={item.file} aria-label={'Show '+item.alt} aria-pressed={active===index} onClick={()=>selectImage(index)}/>)}</div>
-      <figcaption aria-live="polite">{gallery[active].alt} <span>— {active+1}/{gallery.length}</span></figcaption>
+      <figcaption aria-live="polite">
+       {slide.alt} <span>— {active+1}/{gallery.length}</span>
+       {slide.type==='video' && <> · <a href={mediaUrl(slide.file)} download>Download video</a></>}
+      </figcaption>
      </figure>
     </section>
     {sections.length>0 && <ProjectSectionTabs id={id} sections={sections} section={selectedSection} onSelect={setSection}/>}
